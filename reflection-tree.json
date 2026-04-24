@@ -1,0 +1,127 @@
+{
+  "nodes": [
+    {
+      "id": "START",
+      "type": "start",
+      "text": "Good evening. Let's reflect on your day.",
+      "next": "A1_OPEN"
+    },
+
+    {
+      "id": "A1_OPEN",
+      "type": "question",
+      "text": "How would you describe today?",
+      "options": ["Tough", "Productive", "Mixed", "Frustrating"],
+      "next_map": {
+        "Productive": "A1_POS",
+        "Mixed": "A1_POS",
+        "Tough": "A1_NEG",
+        "Frustrating": "A1_NEG"
+      }
+    },
+
+    {
+      "id": "A1_POS",
+      "type": "question",
+      "text": "What caused your success today?",
+      "options": ["My preparation", "My adaptation", "Team support", "Luck"],
+      "signal": {
+        "My preparation": "internal",
+        "My adaptation": "internal",
+        "Team support": "external",
+        "Luck": "external"
+      },
+      "next": "A1_REF"
+    },
+
+    {
+      "id": "A1_NEG",
+      "type": "question",
+      "text": "When things were difficult, what happened?",
+      "options": ["I had no control", "Others influenced outcomes", "I adapted anyway", "I waited for help"],
+      "signal": {
+        "I had no control": "external",
+        "Others influenced outcomes": "external",
+        "I adapted anyway": "internal",
+        "I waited for help": "external"
+      },
+      "next": "A1_REF"
+    },
+
+    {
+      "id": "A1_REF",
+      "type": "reflection",
+      "text": "You had some level of influence over today’s outcomes.",
+      "next": "BRIDGE_1_2"
+    },
+
+    {
+      "id": "BRIDGE_1_2",
+      "type": "bridge",
+      "text": "Now moving from control → contribution.",
+      "next": "A2_OPEN"
+    },
+
+    {
+      "id": "A2_OPEN",
+      "type": "question",
+      "text": "What best describes your contribution?",
+      "options": ["Helped someone", "Did only my tasks", "Went beyond role", "Felt unrecognized"],
+      "next": "A2_REF"
+    },
+
+    {
+      "id": "A2_REF",
+      "type": "reflection",
+      "text": "Contribution is often invisible but valuable.",
+      "next": "BRIDGE_2_3"
+    },
+
+    {
+      "id": "BRIDGE_2_3",
+      "type": "bridge",
+      "text": "Now expanding from self → others.",
+      "next": "A3_OPEN"
+    },
+
+    {
+      "id": "A3_OPEN",
+      "type": "question",
+      "text": "Who was most affected by your work?",
+      "options": ["Just me", "My team", "A colleague", "A customer"],
+      "next_map": {
+        "Just me": "A3_SELF",
+        "My team": "A3_ALT",
+        "A colleague": "A3_ALT",
+        "A customer": "A3_ALT"
+      }
+    },
+
+    {
+      "id": "A3_SELF",
+      "type": "reflection",
+      "text": "Your focus was mostly on yourself today.",
+      "next": "SUMMARY"
+    },
+
+    {
+      "id": "A3_ALT",
+      "type": "reflection",
+      "text": "You considered others in your system today.",
+      "next": "SUMMARY"
+    },
+
+    {
+      "id": "SUMMARY",
+      "type": "summary",
+      "text": "Today you reflected on control, contribution, and perspective.",
+      "next": "END"
+    },
+
+    {
+      "id": "END",
+      "type": "end",
+      "text": "Good night. See you tomorrow."
+    }
+  ]
+}
